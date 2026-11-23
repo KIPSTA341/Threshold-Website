@@ -120,7 +120,7 @@ if(hero){
     const W=S.W,m=W<700;
     const spots=m?[[-.7,.16]]:[[-1.05,.16],[-.62,.26],[-.28,.1]];
     spots.forEach(([u,z],i)=>{const e=mk('act',ACT[i]);e._u=u;e._z=z;pos(e,S.fx(u,z),S.fy(z));actEls.push(e)});
-    if(RM){RESP.slice(0,m?1:2).forEach((r,i)=>{const e=mk('resp on','<small>Outside response · crossed</small><b>'+r+'</b>');const x=m?W*.38:W*(.6+i*.18);pos(e,x,Math.max(S.hy-e.offsetHeight-26,textBottom()+20))})}
+    if(RM){RESP.slice(0,m?1:2).forEach((r,i)=>{const e=mk('resp on','<small>Real response · crossed</small><b>'+r+'</b>');const x=m?W*.38:W*(.6+i*.18);pos(e,x,Math.max(S.hy-e.offsetHeight-26,textBottom()+20))})}
   }
   place();
   // Re-measure when the hero or its headline changes size (fonts loading, viewport height), so labels never sit on the text.
@@ -147,7 +147,7 @@ if(hero){
     // break through
     b.t=0;b.v=520;b.live=false;R.gold=true;R.trail=false;R.s=7;
     const beam=S.beam(x);
-    const e=mk('resp','<small>Outside response · crossed</small><b>'+RESP[ri++%RESP.length]+'</b>');e._x0=x;respEls.push(e);
+    const e=mk('resp','<small>Real response · crossed</small><b>'+RESP[ri++%RESP.length]+'</b>');e._x0=x;respEls.push(e);
     const ex=Math.min(x+16,W-e.offsetWidth-16);const ey=Math.max(S.hy-e.offsetHeight-34,textBottom()+20);
     await tween(700,p=>{R.y=S.hy-(S.hy-ey-e.offsetHeight/2+10)*p;beam.h=S.hy-R.y},eo);
     S.setRiser(null);pos(e,ex,ey);e.classList.add('on');
